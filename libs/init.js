@@ -78,10 +78,12 @@ module.exports = (app) => {
                 payload
             );
 
-            app.tracer.appsec.trackCustomEvent('malicious.trap', {
-                type: 'malicious',
-                templateId: id
-            })
+            if (app.tracer) {
+                app.tracer.appsec.trackCustomEvent('malicious.trap', {
+                    type: 'malicious',
+                    templateId: id
+                })
+            }
 
         };
         next();
